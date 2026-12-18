@@ -1,10 +1,11 @@
 package com.bankwise.security.oauth2.service;
 
-import com.bankwise.auth.domain.AccountStatus;
-import com.bankwise.auth.domain.AuthProvider;
-import com.bankwise.auth.domain.Role;
-import com.bankwise.auth.domain.User;
-import com.bankwise.auth.repository.UserRepository;
+import com.bankwise.modules.user.domain.AccountStatus;
+import com.bankwise.modules.user.domain.AuthProvider;
+import com.bankwise.modules.user.domain.Role;
+import com.bankwise.modules.user.domain.User;
+import com.bankwise.modules.user.repository.RoleRepository;
+import com.bankwise.modules.user.repository.UserRepository;
 import com.bankwise.security.oauth2.exception.OAuth2AuthenticationProcessingException;
 import com.bankwise.security.oauth2.info.OAuth2UserInfo;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +24,7 @@ import java.util.Set;
 public class OAuth2UserProcessingService {
 
     private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
 
     public User processOAuth2User(String registrationId, OAuth2UserInfo userInfo) {
         if (!StringUtils.hasText(registrationId)) {
@@ -87,7 +89,9 @@ public class OAuth2UserProcessingService {
         user.setAuthProvider(provider);
         user.setProviderId(userInfo.getId());
         user.setAvatarUrl(userInfo.getImageUrl());
-        user.setRoles(Set.of(Role.USER));
+        Role userRole = roleRepository.findByName(Role.USER)
+                .orElseGet(() -> roleRepository.save(new Role(Role.USER, "Standard user role")));
+        user.setRoles(Set.of(userRole));
         user.setAccountStatus(AccountStatus.ACTIVE);
         user.setEmailVerified(true);
         user.setLastLoginAt(Instant.now());

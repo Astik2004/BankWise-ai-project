@@ -1,6 +1,6 @@
 package com.bankwise.security.oauth2.info;
 
-import com.bankwise.auth.domain.AuthProvider;
+import com.bankwise.modules.user.domain.AuthProvider;
 import com.bankwise.common.exception.BusinessException;
 
 import java.util.Locale;

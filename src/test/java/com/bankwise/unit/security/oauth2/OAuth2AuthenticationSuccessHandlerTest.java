@@ -1,6 +1,6 @@
 package com.bankwise.unit.security.oauth2;
 
-import com.bankwise.auth.domain.User;
+import com.bankwise.modules.user.domain.User;
 import com.bankwise.common.exception.BusinessException;
 import com.bankwise.security.jwt.JwtService;
 import com.bankwise.security.oauth2.config.OAuth2Properties;

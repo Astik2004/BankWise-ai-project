@@ -1,8 +1,8 @@
 package com.bankwise.security.oauth2.user;
 
-import com.bankwise.auth.domain.AccountStatus;
-import com.bankwise.auth.domain.Role;
-import com.bankwise.auth.domain.User;
+import com.bankwise.modules.user.domain.AccountStatus;
+import com.bankwise.modules.user.domain.User;
+import com.bankwise.modules.user.mapper.UserMapper;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -78,14 +78,12 @@ public class CustomOAuth2UserPrincipal implements OidcUser, UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        Set<Role> roles = user.getRoles();
-        if (roles == null || roles.isEmpty()) {
+        Set<String> roleNames = UserMapper.extractRoleNames(user);
+        if (roleNames.isEmpty()) {
             return Collections.singleton(new SimpleGrantedAuthority("ROLE_USER"));
         }
 
-        return roles.stream()
-                .filter(Objects::nonNull)
-                .map(Role::name)
+        return roleNames.stream()
                 .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
                 .collect(Collectors.toUnmodifiableSet());
     }

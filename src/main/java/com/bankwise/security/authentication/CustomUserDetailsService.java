@@ -1,8 +1,8 @@
 package com.bankwise.security.authentication;
 
-import com.bankwise.auth.domain.User;
-import com.bankwise.auth.repository.UserRepository;
-import com.bankwise.security.principal.CustomUserPrincipal;
+import com.bankwise.modules.user.domain.User;
+import com.bankwise.modules.user.repository.UserRepository;
+import com.bankwise.security.principal.CustomUserDetails;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Primary;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -31,7 +31,7 @@ public class CustomUserDetailsService implements UserDetailsService {
                         "User not found with email: " + normalizedEmail
                 ));
 
-        return new CustomUserPrincipal(user);
+        return new CustomUserDetails(user);
     }
 
     private String normalizeEmail(String email) {

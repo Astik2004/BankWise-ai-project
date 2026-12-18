@@ -1,10 +1,11 @@
 package com.bankwise.unit.security.oauth2;
 
-import com.bankwise.auth.domain.AccountStatus;
-import com.bankwise.auth.domain.AuthProvider;
-import com.bankwise.auth.domain.Role;
-import com.bankwise.auth.domain.User;
-import com.bankwise.auth.repository.UserRepository;
+import com.bankwise.modules.user.domain.AccountStatus;
+import com.bankwise.modules.user.domain.AuthProvider;
+import com.bankwise.modules.user.domain.Role;
+import com.bankwise.modules.user.domain.User;
+import com.bankwise.modules.user.repository.RoleRepository;
+import com.bankwise.modules.user.repository.UserRepository;
 import com.bankwise.security.oauth2.exception.OAuth2AuthenticationProcessingException;
 import com.bankwise.security.oauth2.info.GoogleOAuth2UserInfo;
 import com.bankwise.security.oauth2.service.OAuth2UserProcessingService;
@@ -29,11 +30,14 @@ class OAuth2UserProcessingServiceTest {
     @Mock
     private UserRepository userRepository;
 
+    @Mock
+    private RoleRepository roleRepository;
+
     private OAuth2UserProcessingService processingService;
 
     @BeforeEach
     void setUp() {
-        processingService = new OAuth2UserProcessingService(userRepository);
+        processingService = new OAuth2UserProcessingService(userRepository, roleRepository);
     }
 
     @Test
@@ -47,7 +51,9 @@ class OAuth2UserProcessingServiceTest {
                 "picture", "https://example.com/photo.png"
         ));
 
+        Role userRole = new Role(Role.USER, "Standard user role");
         when(userRepository.findByEmail("newuser@example.com")).thenReturn(Optional.empty());
+        when(roleRepository.findByName(Role.USER)).thenReturn(Optional.of(userRole));
         when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         User result = processingService.processOAuth2User("google", userInfo);
@@ -61,7 +67,7 @@ class OAuth2UserProcessingServiceTest {
         assertEquals("https://example.com/photo.png", result.getAvatarUrl());
         assertEquals(AccountStatus.ACTIVE, result.getAccountStatus());
         assertTrue(result.isEmailVerified());
-        assertEquals(Set.of(Role.USER), result.getRoles());
+        assertEquals(Set.of(userRole), result.getRoles());
         assertNotNull(result.getLastLoginAt());
 
         verify(userRepository).save(any(User.class));

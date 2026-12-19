@@ -1,7 +1,7 @@
 package com.bankwise.unit.security.oauth2;
 
-import com.bankwise.security.oauth2.repository.HttpCookieOAuth2AuthorizationRequestRepository;
-import com.bankwise.security.oauth2.util.CookieUtils;
+import com.bankwise.repository.HttpCookieOAuth2AuthorizationRequestRepository;
+import com.bankwise.util.CookieUtils;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

@@ -1,11 +1,11 @@
 package com.bankwise.unit.security.oauth2;
 
-import com.bankwise.modules.user.domain.User;
-import com.bankwise.common.exception.BusinessException;
+import com.bankwise.entity.User;
+import com.bankwise.exception.BusinessException;
 import com.bankwise.security.jwt.JwtService;
-import com.bankwise.security.oauth2.config.OAuth2Properties;
+import com.bankwise.config.OAuth2Properties;
 import com.bankwise.security.oauth2.handler.OAuth2AuthenticationSuccessHandler;
-import com.bankwise.security.oauth2.repository.HttpCookieOAuth2AuthorizationRequestRepository;
+import com.bankwise.repository.HttpCookieOAuth2AuthorizationRequestRepository;
 import com.bankwise.security.oauth2.user.CustomOAuth2UserPrincipal;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;

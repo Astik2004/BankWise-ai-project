@@ -1,12 +1,12 @@
 package com.bankwise.unit.security.oauth2;
 
-import com.bankwise.modules.user.domain.AccountStatus;
-import com.bankwise.modules.user.domain.AuthProvider;
-import com.bankwise.modules.user.domain.Role;
-import com.bankwise.modules.user.domain.User;
-import com.bankwise.modules.user.repository.RoleRepository;
-import com.bankwise.modules.user.repository.UserRepository;
-import com.bankwise.security.oauth2.exception.OAuth2AuthenticationProcessingException;
+import com.bankwise.entity.AccountStatus;
+import com.bankwise.entity.AuthProvider;
+import com.bankwise.entity.Role;
+import com.bankwise.entity.User;
+import com.bankwise.repository.RoleRepository;
+import com.bankwise.repository.UserRepository;
+import com.bankwise.exception.OAuth2AuthenticationProcessingException;
 import com.bankwise.security.oauth2.info.GoogleOAuth2UserInfo;
 import com.bankwise.security.oauth2.service.OAuth2UserProcessingService;
 import org.junit.jupiter.api.BeforeEach;

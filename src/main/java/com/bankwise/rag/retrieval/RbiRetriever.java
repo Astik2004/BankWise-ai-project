@@ -1,0 +1,10 @@
+package com.bankwise.rag.retrieval;
+
+import com.bankwise.entity.RagQuery;
+import com.bankwise.entity.RetrievedDocument;
+
+import java.util.List;
+
+public interface RbiRetriever {
+    List<RetrievedDocument> retrieve(RagQuery query);
+}

@@ -1,6 +1,6 @@
 package com.bankwise.unit.security.oauth2;
 
-import com.bankwise.common.exception.BusinessException;
+import com.bankwise.exception.BusinessException;
 import com.bankwise.security.oauth2.info.GithubOAuth2UserInfo;
 import com.bankwise.security.oauth2.info.GoogleOAuth2UserInfo;
 import com.bankwise.security.oauth2.info.OAuth2UserInfo;

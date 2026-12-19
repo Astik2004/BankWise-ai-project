@@ -29,6 +29,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -107,7 +108,7 @@ public class AuthServiceImplTest {
         when(userRepository.save(any(User.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        when(jwtService.generateToken(any(CustomUserDetails.class)))
+        when(jwtService.generateToken(anyMap(), any(CustomUserDetails.class)))
                 .thenReturn("jwt-access-token");
 
         AuthResponse response = authServiceImpl.login(request);
@@ -147,7 +148,6 @@ public class AuthServiceImplTest {
 
         when(userRepository.findByEmail(email)).thenReturn(Optional.of(user));
         when(passwordEncoder.matches("oldPassword123", "encoded-old-password")).thenReturn(true);
-        when(passwordEncoder.matches("newPassword123", "encoded-old-password")).thenReturn(false);
         when(passwordEncoder.encode("newPassword123")).thenReturn("encoded-new-password");
 
         authServiceImpl.changePassword(email, request);
@@ -158,7 +158,7 @@ public class AuthServiceImplTest {
     }
 
     @Test
-    void testChangePasswordInvalidCurrentPasswordThrowsBadCredentials() {
+    void testChangePasswordInvalidCurrentPasswordThrowsBusinessException() {
         String email = "astik@gmail.com";
         ChangePasswordRequest request = new ChangePasswordRequest("wrongOldPassword", "newPassword123");
 
@@ -169,22 +169,34 @@ public class AuthServiceImplTest {
         when(userRepository.findByEmail(email)).thenReturn(Optional.of(user));
         when(passwordEncoder.matches("wrongOldPassword", "encoded-old-password")).thenReturn(false);
 
-        assertThrows(BadCredentialsException.class, () -> authServiceImpl.changePassword(email, request));
+        assertThrows(BusinessException.class, () -> authServiceImpl.changePassword(email, request));
     }
 
     @Test
-    void testChangePasswordSameAsOldThrowsBusinessException() {
+    void testChangePasswordTooShortThrowsBusinessException() {
         String email = "astik@gmail.com";
-        ChangePasswordRequest request = new ChangePasswordRequest("samePassword123", "samePassword123");
+        ChangePasswordRequest request = new ChangePasswordRequest("oldPassword123", "short");
+
+        assertThrows(BusinessException.class, () -> authServiceImpl.changePassword(email, request));
+    }
+
+    @Test
+    void testChangePasswordForOAuthUserSetsPassword() {
+        String email = "oauth@gmail.com";
+        ChangePasswordRequest request = new ChangePasswordRequest("unusedOld", "newPassword123");
 
         User user = new User();
         user.setEmail(email);
-        user.setPasswordHash("encoded-password");
+        user.setPasswordHash(null);
 
         when(userRepository.findByEmail(email)).thenReturn(Optional.of(user));
-        when(passwordEncoder.matches("samePassword123", "encoded-password")).thenReturn(true);
+        when(passwordEncoder.encode("newPassword123")).thenReturn("encoded-oauth-pass");
 
-        assertThrows(BusinessException.class, () -> authServiceImpl.changePassword(email, request));
+        authServiceImpl.changePassword(email, request);
+
+        assertEquals("encoded-oauth-pass", user.getPasswordHash());
+        assertNotNull(user.getPasswordChangedAt());
+        verify(userRepository).save(user);
     }
 
     @Test

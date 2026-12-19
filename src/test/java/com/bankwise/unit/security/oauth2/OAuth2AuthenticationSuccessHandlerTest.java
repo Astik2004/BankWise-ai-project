@@ -70,7 +70,7 @@ class OAuth2AuthenticationSuccessHandlerTest {
         CustomOAuth2UserPrincipal principal = new CustomOAuth2UserPrincipal(user, Map.of("email", "user@example.com"));
 
         when(authentication.getPrincipal()).thenReturn(principal);
-        when(jwtService.generateToken(principal)).thenReturn("mocked-jwt-token-xyz");
+        when(jwtService.generateToken(anyMap(), eq(principal))).thenReturn("mocked-jwt-token-xyz");
         when(request.getCookies()).thenReturn(new Cookie[0]);
         when(response.encodeRedirectURL(any())).thenAnswer(invocation -> invocation.getArgument(0));
 
@@ -92,7 +92,7 @@ class OAuth2AuthenticationSuccessHandlerTest {
         );
 
         when(authentication.getPrincipal()).thenReturn(principal);
-        when(jwtService.generateToken(principal)).thenReturn("mocked-jwt-token-5173");
+        when(jwtService.generateToken(anyMap(), eq(principal))).thenReturn("mocked-jwt-token-5173");
         when(request.getCookies()).thenReturn(new Cookie[]{redirectCookie});
         when(response.encodeRedirectURL(any())).thenAnswer(invocation -> invocation.getArgument(0));
 
@@ -103,7 +103,7 @@ class OAuth2AuthenticationSuccessHandlerTest {
     }
 
     @Test
-    void testUnauthorizedRedirectUriThrowsBusinessException() {
+    void testUnauthorizedRedirectUriFallsBackToDefaultUri() throws IOException, ServletException {
         User user = new User();
         user.setEmail("user@example.com");
         CustomOAuth2UserPrincipal principal = new CustomOAuth2UserPrincipal(user, Map.of("email", "user@example.com"));
@@ -113,10 +113,15 @@ class OAuth2AuthenticationSuccessHandlerTest {
                 "https://malicious-site.com/steal-token"
         );
 
+        when(authentication.getPrincipal()).thenReturn(principal);
+        when(jwtService.generateToken(anyMap(), eq(principal))).thenReturn("safe-jwt-token");
         when(request.getCookies()).thenReturn(new Cookie[]{maliciousCookie});
+        when(response.encodeRedirectURL(any())).thenAnswer(invocation -> invocation.getArgument(0));
 
-        assertThrows(BusinessException.class, () ->
-                successHandler.onAuthenticationSuccess(request, response, authentication));
+        successHandler.onAuthenticationSuccess(request, response, authentication);
+
+        verify(response).sendRedirect("http://localhost:3000/oauth2/redirect?token=safe-jwt-token");
+        verify(authorizationRequestRepository).removeAuthorizationRequestCookies(request, response);
     }
 }
 

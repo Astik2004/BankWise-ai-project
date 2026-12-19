@@ -6,6 +6,7 @@ import com.bankwise.dto.request.ChatRequest;
 import com.bankwise.dto.response.ChatResponse;
 import com.bankwise.mapper.ChatMapper;
 import com.bankwise.repository.ChatMessageRepository;
+import com.bankwise.repository.DocumentRepository;
 import com.bankwise.service.impl.ChatServiceImpl;
 import com.bankwise.exception.ResourceNotFoundException;
 import com.bankwise.entity.Conversation;
@@ -37,6 +38,9 @@ class ChatServiceImplTest {
 
     @Mock
     private ChatMessageRepository chatMessageRepository;
+
+    @Mock
+    private DocumentRepository documentRepository;
 
     @Mock
     private KnowledgeBaseService knowledgeBaseService;
@@ -90,6 +94,7 @@ class ChatServiceImplTest {
 
         when(conversationService.create(userId, null)).thenReturn(conversation);
         when(knowledgeBaseService.getOrCreateDefault(userId)).thenReturn(kb);
+        when(documentRepository.findAllByOwnerId(userId)).thenReturn(List.of());
         when(ragService.answer(any(RagQuery.class))).thenReturn(ragResult);
         when(chatMessageRepository.save(any(ChatMessage.class))).thenReturn(userMsg, assistantMsg);
         when(chatMapper.toResponse(assistantMsg, ragResult)).thenReturn(expectedResponse);

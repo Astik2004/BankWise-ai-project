@@ -1,8 +1,8 @@
 package com.bankwise.security.oauth2.user;
 
-import com.bankwise.modules.user.domain.AccountStatus;
-import com.bankwise.modules.user.domain.User;
-import com.bankwise.modules.user.mapper.UserMapper;
+import com.bankwise.entity.AccountStatus;
+import com.bankwise.entity.User;
+import com.bankwise.mapper.UserMapper;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;

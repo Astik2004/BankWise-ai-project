@@ -1,6 +1,6 @@
 package com.bankwise.security.oauth2.service;
 
-import com.bankwise.modules.user.domain.User;
+import com.bankwise.entity.User;
 import com.bankwise.security.oauth2.info.OAuth2UserInfo;
 import com.bankwise.security.oauth2.info.OAuth2UserInfoFactory;
 import com.bankwise.security.oauth2.user.CustomOAuth2UserPrincipal;

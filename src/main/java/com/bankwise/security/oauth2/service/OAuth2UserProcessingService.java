@@ -1,12 +1,12 @@
 package com.bankwise.security.oauth2.service;
 
-import com.bankwise.modules.user.domain.AccountStatus;
-import com.bankwise.modules.user.domain.AuthProvider;
-import com.bankwise.modules.user.domain.Role;
-import com.bankwise.modules.user.domain.User;
-import com.bankwise.modules.user.repository.RoleRepository;
-import com.bankwise.modules.user.repository.UserRepository;
-import com.bankwise.security.oauth2.exception.OAuth2AuthenticationProcessingException;
+import com.bankwise.entity.AccountStatus;
+import com.bankwise.entity.AuthProvider;
+import com.bankwise.entity.Role;
+import com.bankwise.entity.User;
+import com.bankwise.repository.RoleRepository;
+import com.bankwise.repository.UserRepository;
+import com.bankwise.exception.OAuth2AuthenticationProcessingException;
 import com.bankwise.security.oauth2.info.OAuth2UserInfo;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

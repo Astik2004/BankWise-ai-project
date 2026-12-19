@@ -1,6 +1,6 @@
 package com.bankwise.unit.security.jwt;
 
-import com.bankwise.modules.auth.service.TokenRevocationService;
+import com.bankwise.service.TokenRevocationService;
 import com.bankwise.security.jwt.JwtAuthenticationFilter;
 import com.bankwise.security.jwt.JwtService;
 import jakarta.servlet.FilterChain;

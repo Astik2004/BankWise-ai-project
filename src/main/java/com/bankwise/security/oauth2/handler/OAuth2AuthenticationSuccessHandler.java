@@ -1,6 +1,6 @@
 package com.bankwise.security.oauth2.handler;
 
-import com.bankwise.auth.domain.Role;
+import com.bankwise.modules.user.mapper.UserMapper;
 import com.bankwise.security.jwt.JwtService;
 import com.bankwise.security.oauth2.config.OAuth2Properties;
 import com.bankwise.security.oauth2.repository.HttpCookieOAuth2AuthorizationRequestRepository;
@@ -87,9 +87,7 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
 
         Map<String, Object> extraClaims = new HashMap<>();
         extraClaims.put("userId", userPrincipal.getUserId().toString());
-        if (userPrincipal.getUser().getRoles() != null) {
-            extraClaims.put("roles", userPrincipal.getUser().getRoles().stream().map(Role::name).toList());
-        }
+        extraClaims.put("roles", UserMapper.extractRoleNames(userPrincipal.getUser()).stream().toList());
 
         String firstName = userPrincipal.getUser().getFirstName() != null ? userPrincipal.getUser().getFirstName() : "";
         String lastName = userPrincipal.getUser().getLastName() != null ? userPrincipal.getUser().getLastName() : "";
